@@ -82,6 +82,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0A0B
 .btn{min-height:46px;padding:0 20px;border:0;border-radius:0;background:#fff;color:#0A0B0F;font-weight:700;font-size:17px;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
 .btn:active,.range button:active{transform:translateY(1px)}.btn svg{width:12px;height:12px}.btn:hover{background:#C6FF3D}
 .sw{display:inline-block;width:18px;height:12px;background:var(--c);flex:none;margin-right:8px}.sw.ln{height:3px;background:#fff;vertical-align:middle}
+.scale{display:flex;justify-content:space-between;gap:4px 16px;padding:0 var(--g) 10px;font-size:16px;line-height:1.25;color:#fff;font-weight:600}.scale>span{display:flex;align-items:center}.scale em{font-style:normal;color:#C3C8D4}.scale b{font-weight:600}.scale u{text-decoration:none}.scale .rt{text-align:right}.scale .rt .sw{margin:0 0 0 10px}
+.sw.two{background:linear-gradient(#9FD12E 50%,#2F5BFF 50%)}
+@media(max-width:760px){.scale{font-size:13.5px;padding-bottom:6px}.scale em,.scale u{display:none}.scale .sw{width:14px;margin-right:6px}.scale .rt .sw{margin:0 0 0 6px}}
 .legend{display:flex;flex-wrap:wrap;gap:4px 32px;color:#C3C8D4;font-size:16px}
 .ev{list-style:none;display:grid;gap:clamp(14px,1.3vw,28px)}
 .ev li{display:grid;grid-template-columns:clamp(110px,11vw,230px) minmax(0,1.5fr) minmax(0,1fr);gap:0 clamp(20px,2.6vw,60px);align-items:baseline}
@@ -119,7 +122,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0A0B
 .scr.end{min-height:calc(100vh - var(--foot,0px));min-height:calc(100svh - var(--foot,0px))}
 .scr h2{font-size:clamp(34px,min(4.4vw,7vh),92px)}
 .foot{padding-top:clamp(16px,2.4vh,40px);padding-bottom:clamp(12px,1.8vh,28px)}.foot .me{font-size:clamp(23px,min(2vw,3vh),44px)}.foot .do{margin-top:2px;font-size:clamp(17px,1vw,25px)}.foot small{font-size:clamp(14px,.8vw,20px);line-height:1.4}
-.lab{font-size:clamp(14px,.8vw,21px)}.mon i,.legend{font-size:clamp(15px,.85vw,22px)}.btn,.range button{font-size:clamp(17px,.9vw,23px)}.head{font-size:clamp(19px,1vw,25px)}
+.lab{font-size:clamp(14px,.8vw,21px)}.mon i,.legend,.scale{font-size:clamp(15px,.85vw,22px)}.scale{padding-bottom:clamp(3px,.9vh,12px)}.btn,.range button{font-size:clamp(17px,.9vw,23px)}.head{font-size:clamp(19px,1vw,25px)}
 .ev li{grid-template-columns:clamp(84px,9vw,220px) minmax(0,1.15fr) minmax(0,1.25fr);gap:0 clamp(16px,2vw,52px)}.ev .by{font-size:clamp(15px,min(1.15vw,2.1vh),27px);line-height:1.3}.ev{gap:0}.ev p{font-size:clamp(17px,min(1.5vw,2.5vh),34px);max-width:64ch}.ev h3{font-size:clamp(26px,min(2.5vw,4.2vh),56px)}.ev .by a{padding:3px 0}.ev button{padding:2px 0}}
 
 /* on wide windows the "not updated" note sits in the header row, so it never pushes the page down */
@@ -183,7 +186,7 @@ h2{font-size:clamp(30px,5.4vh,60px)}
 /* narrow phones: mood and index change stack beside the name, which gives each chart more height */
 @media (max-width:560px){.rh{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center}.rh b,.rh a{grid-row:1/3}.rh span.md,.rh span.st{grid-column:3;text-align:right;width:auto;margin:0}}
 /* the card goes just outside its chart, under the top one and above the others, so it never covers the diamond (newsCard() writes top inline) */
-.row:first-child .nc{top:calc(100% + 2px)!important}.row+.row .nc{top:auto!important;bottom:calc(100% + 2px)}
+.row:first-child .nc{top:calc(100% + 11px)!important}.row+.row .nc{top:auto!important;bottom:calc(100% + 11px)}
 .year .pickr{height:clamp(32px,5vh,44px)}.year .legend{font-size:clamp(13px,1.6vh,17px);line-height:1.25;gap:0 14px;padding-top:2px}
 /* news, home and country */
 .newsy{padding:2vh var(--g)}.newsy h2{margin-bottom:1vh}.newsy .ev{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:1vh}
@@ -238,10 +241,11 @@ h2{font-size:clamp(30px,5.4vh,60px)}
 <section class="now"><b class="num">55</b><div><h1>India is neutral</h1><p class="past">Score at the close of 1 Jan 2027. It was 51 a week earlier, 69 a month earlier and 60 a year earlier. 0 is extreme fear, 100 is extreme greed.</p></div></section>
 <section class="hero dark">
   <div class="ctl"><p class="read">Point at or touch any day. A diamond marks a day with news.</p><div class="tools"><div class="range" role="group" aria-label="Period shown"><button type="button" data-m="3" aria-pressed="false">3 months</button><button type="button" data-m="6" aria-pressed="false">6 months</button><button type="button" data-m="12" aria-pressed="true">1 year</button></div></div></div>
-  <div class="plot"><svg aria-hidden="true" viewBox="0 0 1052 211"></svg><span class="tag" aria-hidden="true" style="top: 33.41px;">NIFTY 50</span><div class="axes" aria-hidden="true"><i class="lab l" style="font-style:normal;top:1%;transform:translateY(0%)">100</i><i class="lab l" style="font-style:normal;top:25%;transform:translateY(-120%)">75</i><i class="lab l" style="font-style:normal;top:50%;transform:translateY(-120%)">50</i><i class="lab l" style="font-style:normal;top:75%;transform:translateY(-120%)">25</i><i class="lab l" style="font-style:normal;top:99%;transform:translateY(-120%)">0</i><i class="lab r" style="font-style:normal;top:1%;transform:translateY(0%)">120</i><i class="lab r" style="font-style:normal;top:25%;transform:translateY(-120%)">110</i><i class="lab r" style="font-style:normal;top:50%;transform:translateY(-120%)">100</i><i class="lab r" style="font-style:normal;top:75%;transform:translateY(-120%)">90</i><i class="lab r" style="font-style:normal;top:99%;transform:translateY(-120%)">80</i></div><div class="cur" style="display: none; left: 1049px;"></div></div>
+  <p class="scale"><span><i class="sw two"></i><span><em>Left scale: </em>Fear and greed score<u>, 0 to 100</u></span></span><span class="rt"><span><em>Right scale: </em><b>NIFTY 50</b>, rebased to 100</span><i class="sw ln"></i></span></p>
+  <div class="plot"><svg aria-hidden="true" viewBox="0 0 1052 186"></svg><span class="tag" aria-hidden="true" style="top: 25.66px;">NIFTY 50</span><div class="axes" aria-hidden="true"><i class="lab l" style="font-style:normal;top:1%;transform:translateY(0%)">100</i><i class="lab l" style="font-style:normal;top:25%;transform:translateY(-120%)">75</i><i class="lab l" style="font-style:normal;top:50%;transform:translateY(-120%)">50</i><i class="lab l" style="font-style:normal;top:75%;transform:translateY(-120%)">25</i><i class="lab l" style="font-style:normal;top:99%;transform:translateY(-120%)">0</i><i class="lab r" style="font-style:normal;top:1%;transform:translateY(0%)">120</i><i class="lab r" style="font-style:normal;top:25%;transform:translateY(-120%)">110</i><i class="lab r" style="font-style:normal;top:50%;transform:translateY(-120%)">100</i><i class="lab r" style="font-style:normal;top:75%;transform:translateY(-120%)">90</i><i class="lab r" style="font-style:normal;top:99%;transform:translateY(-120%)">80</i></div><div class="cur" style="display: none; left: 1049px;"></div></div>
   <div class="mon" aria-hidden="true"><i style="left:89.34794520547945px">Feb</i><i style="left:170.04931506849314px">Mar</i><i style="left:259.39726027397256px">Apr</i><i style="left:345.86301369863014px">May</i><i style="left:435.2109589041096px">Jun</i><i style="left:521.6767123287672px">Jul</i><i style="left:611.0246575342466px">Aug</i><i style="left:700.3726027397261px">Sep</i><i style="left:786.8383561643836px">Oct</i><i style="left:876.186301369863px">Nov</i><i style="left:962.6520547945206px">Dec</i></div>
   <div class="pk"><input class="pickr" type="range" min="0" step="1" aria-label="Pick a day" max="365" aria-valuetext="Fri 1 Jan 2027. Score 55, neutral. NIFTY 50 down 3.3% since 1 Jan 2026"></div>
-  <p class="legend"><i class="sw ln"></i><span>NIFTY 50, scale on the right. It starts at 100 on 1 Jan 2026, so 96.7 means down 3.3%.</span></p>
+  <p class="legend"><i class="sw ln"></i><span>NIFTY 50 rebased to 100: it starts at 100 on 1 Jan 2026, so 96.7 means down 3.3%.</span></p>
 </section>
 </div>
 <div class="scr" style="scroll-snap-align: start; scroll-snap-stop: always;">
@@ -398,7 +402,7 @@ function draw(){
  const step=W<600&&ms.length>7?3:1;
  q('.mon').innerHTML=ms.filter((m,i)=>i%step===0&&X(+m)<W-28).map(m=>`<i style="left:${X(+m)}px">${MON[m.getUTCMonth()]}${m.getUTCMonth()===0&&W/ms.length*step>70?' '+m.getUTCFullYear():''}</i>`).join('');
  const e=me.stock[n],c=change(e,base);
- q('.legend').innerHTML=`<i class="sw ln"></i><span>${me.bench}, scale on the right. It starts at 100 on ${fmt(dates[0])}, so ${idx(e,base).toFixed(1)} means ${c==='unchanged'?'no change':c}.</span>`;show()}
+ q('.legend').innerHTML=`<i class="sw ln"></i><span>${me.bench} rebased to 100: it starts at 100 on ${fmt(dates[0])}, so ${idx(e,base).toFixed(1)} means ${c==='unchanged'?'no change':c}.</span>`;show()}
 // handwritten notes on the lowest and highest score of the period, placed where they cover the least
 let marks=[],gems=[];
 function notes(dates,score,stock,h){
@@ -465,7 +469,7 @@ q('.days ul').innerHTML=cnt.map((c,i)=>!c?'':`<li><i class="sw" style="--c:${BAN
 let pk=0,fall=0,low=0;me.stock.forEach((v,i)=>{pk=Math.max(pk,v);if(1-v/pk>fall){fall=1-v/pk;low=i}});const [lo,hi]=extremes(me);
 q('.facts').textContent=`The lowest score was ${lo.v} on ${dayText(lo.d)} and the highest was ${hi.v} on ${dayText(hi.d)}.`+(fall?` The ${me.bench} fell ${(fall*100).toFixed(1)}% from its high to its low on ${dayText(me.dates[low])}.`:'');
 q('.others').innerHTML=K.filter(k=>k!==ME).map(k=>{const v=DATA[k].score[DATA[k].score.length-1],b=BANDS[band(v)];return `<a href="${k}.html" style="--c:${b[3]};--t:${b[4]}"><b>${v}</b>${DATA[k].name}</a>`}).join('');
-q('.fail').hidden=true;
+q('.scale b').textContent=me.bench;q('.fail').hidden=true;
 let lw='';const size=()=>plot.clientWidth+'x'+plot.clientHeight;new ResizeObserver(()=>{if(size()!==lw){lw=size();draw()}}).observe(plot);lw=size();draw();screens(root);opening(root,intro);
 // the handwriting changes the size of the notes, so place them again once it has loaded
 if(document.fonts)document.fonts.load("27px 'Nanum Pen Script'").then(()=>{if(!job&&!zoom)draw()},()=>{});
