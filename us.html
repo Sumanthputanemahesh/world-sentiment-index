@@ -65,16 +65,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0A0B
 
 .dark{background:#0A0B0F;color:#fff}
 .plot{position:relative;touch-action:pan-y;cursor:crosshair}
-.plot svg{display:block;width:100%;height:100%;overflow:hidden}
+.plot svg{display:block;width:100%;height:100%;overflow:visible}
+/* charts stop short of the window's sides; on wide windows the scale numbers sit in that gap, on phones inside the chart */
+.root{--in:calc(var(--g) + 2.5em)}.plot,.mon,.pk{margin-left:var(--in)!important;margin-right:var(--in)!important}.root .stripes{margin-left:var(--g);margin-right:var(--g)}
+.lab.l{right:calc(100% + 15px)}.lab.r{left:calc(100% + 15px)}
+@media(min-width:761px){.plot .lab{transform:translateY(-50%)!important}}
+@media(max-width:760px){.root{--in:var(--g)}.lab.l{right:auto;left:2px}.lab.r{left:auto;right:2px}}
 .lab{position:absolute;font-size:14px;line-height:1;font-weight:600;color:#fff;pointer-events:none;text-shadow:0 0 3px #0A0B0F,0 0 3px #0A0B0F,0 0 3px #0A0B0F,0 0 2px #0A0B0F}
 .cur{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #0A0B0F;pointer-events:none;display:none}
 .mon{position:relative;height:28px}.mon i{position:absolute;top:8px;font:600 15px/1 'Sofia Sans',sans-serif;color:#C3C8D4;white-space:nowrap}
-.pickr{-webkit-appearance:none;appearance:none;display:block;width:100%;margin:0;height:44px;background:none;cursor:pointer}
+.pickr{-webkit-appearance:none;appearance:none;display:block;width:calc(100% + 22px);margin:0 -11px;height:44px;background:none;cursor:pointer}
 .pickr::-webkit-slider-runnable-track{height:4px;background:#4A5163}
 .pickr::-moz-range-track{height:4px;background:#4A5163}
 .pickr::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:30px;background:#fff;margin-top:-13px;border:0;border-radius:0}
 .pickr::-moz-range-thumb{width:22px;height:30px;border-radius:0;background:#fff;border:0}
-.pk{overflow-x:clip}
 .btn{min-height:46px;padding:0 20px;border:0;border-radius:0;background:#fff;color:#0A0B0F;font-weight:700;font-size:17px;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
 .btn:active,.range button:active{transform:translateY(1px)}.btn svg{width:12px;height:12px}.btn:hover{background:#C6FF3D}
 .sw{display:inline-block;width:18px;height:12px;background:var(--c);flex:none;margin-right:8px}.sw.ln{height:3px;background:#fff;vertical-align:middle}
@@ -134,7 +138,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0A0B
 .hero .plot{height:clamp(320px,34vw,820px)}
 .hero .legend{padding:6px var(--g) 0;flex-wrap:nowrap;gap:10px}.hero .legend .ln{align-self:center}
 .newsy{padding:0 var(--g) clamp(40px,4vw,88px)}.newsy h2{margin-bottom:18px}
-.tag{position:absolute;right:calc(var(--g) + 40px);background:#0A0B0F;color:#fff;font-weight:700;font-size:16px;line-height:24px;padding:0 8px;pointer-events:none;white-space:nowrap}
+.tag{position:absolute;right:8px;background:#0A0B0F;color:#fff;font-weight:700;font-size:16px;line-height:24px;padding:0 8px;pointer-events:none;white-space:nowrap}
 .note{position:absolute;color:#fff;font:400 clamp(27px,2vw,44px)/1 'Nanum Pen Script',cursive;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #0A0B0F,0 0 4px #0A0B0F,0 0 3px #0A0B0F,0 0 2px #0A0B0F}
 .arrow{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .inside{padding:clamp(44px,5vw,110px) var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(28px,5vw,120px)}
@@ -146,7 +150,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0A0B
 .others a{flex:1 1 0;min-width:0;background:var(--c);color:var(--t);text-decoration:none;padding:20px var(--g) 22px;font:800 clamp(27px,3.2vw,70px)/.95 var(--big)}
 .others a b{display:block;font-size:1.9em;line-height:.85;font-weight:900}.others a:hover{text-decoration:underline;text-decoration-thickness:4px}
 @media(max-width:900px){.inside{grid-template-columns:1fr}}
-@media(max-width:760px){.comps div{display:block;padding-bottom:20px}.now{display:block}.num{display:block;font-size:52vw;line-height:.76;margin-bottom:18px}.now h1{font-size:clamp(44px,14vw,96px)}
+@media(max-width:760px){.tag{right:40px}.comps div{display:block;padding-bottom:20px}.now{display:block}.num{display:block;font-size:52vw;line-height:.76;margin-bottom:18px}.now h1{font-size:clamp(44px,14vw,96px)}
 .tools{width:100%}.range{flex:1}.range button{flex:1;padding:0 4px}
 .read{min-height:58px;align-content:flex-start;font-size:18px}.read>b{width:100%}.others a{padding:16px 12px}.others a:first-child{padding-left:16px}.days ul{display:grid}}
 
@@ -234,8 +238,8 @@ h2{font-size:clamp(30px,5.4vh,60px)}
 <section class="now"><b class="num">26</b><div><h1>The United States is in fear</h1><p class="past">Score at the close of 31 Dec 2026. It was 83 a week earlier, 44 a month earlier and 56 a year earlier. 0 is extreme fear, 100 is extreme greed.</p></div></section>
 <section class="hero dark">
   <div class="ctl"><p class="read">Point at or touch any day. A diamond marks a day with news.</p><div class="tools"><div class="range" role="group" aria-label="Period shown"><button type="button" data-m="3" aria-pressed="false">3 months</button><button type="button" data-m="6" aria-pressed="false">6 months</button><button type="button" data-m="12" aria-pressed="true">1 year</button></div></div></div>
-  <div class="plot"><svg aria-hidden="true" viewBox="0 0 1200 211"></svg><span class="tag" aria-hidden="true" style="top: 220px;">S&amp;P 500</span><div class="axes" aria-hidden="true"><i class="lab" style="font-style:normal;left:var(--g);top:1%;transform:translateY(0%)">100</i><i class="lab" style="font-style:normal;left:var(--g);top:25%;transform:translateY(-120%)">75</i><i class="lab" style="font-style:normal;left:var(--g);top:50%;transform:translateY(-120%)">50</i><i class="lab" style="font-style:normal;left:var(--g);top:75%;transform:translateY(-120%)">25</i><i class="lab" style="font-style:normal;left:var(--g);top:99%;transform:translateY(-120%)">0</i><i class="lab" style="font-style:normal;right:var(--g);top:1%;transform:translateY(0%)">120</i><i class="lab" style="font-style:normal;right:var(--g);top:25%;transform:translateY(-120%)">110</i><i class="lab" style="font-style:normal;right:var(--g);top:50%;transform:translateY(-120%)">100</i><i class="lab" style="font-style:normal;right:var(--g);top:75%;transform:translateY(-120%)">90</i><i class="lab" style="font-style:normal;right:var(--g);top:99%;transform:translateY(-120%)">80</i></div><div class="cur" style="display: none; left: 1197px;"></div></div>
-  <div class="mon" aria-hidden="true"><i style="left:99.17355371900827px">Feb</i><i style="left:191.73553719008265px">Mar</i><i style="left:294.21487603305786px">Apr</i><i style="left:393.3884297520661px">May</i><i style="left:495.86776859504135px">Jun</i><i style="left:595.0413223140496px">Jul</i><i style="left:697.5206611570247px">Aug</i><i style="left:800px">Sep</i><i style="left:899.1735537190083px">Oct</i><i style="left:1001.6528925619834px">Nov</i><i style="left:1100.8264462809918px">Dec</i></div>
+  <div class="plot"><svg aria-hidden="true" viewBox="0 0 1052 211"></svg><span class="tag" aria-hidden="true" style="top: 216.78px;">S&amp;P 500</span><div class="axes" aria-hidden="true"><i class="lab l" style="font-style:normal;top:1%;transform:translateY(0%)">100</i><i class="lab l" style="font-style:normal;top:25%;transform:translateY(-120%)">75</i><i class="lab l" style="font-style:normal;top:50%;transform:translateY(-120%)">50</i><i class="lab l" style="font-style:normal;top:75%;transform:translateY(-120%)">25</i><i class="lab l" style="font-style:normal;top:99%;transform:translateY(-120%)">0</i><i class="lab r" style="font-style:normal;top:1%;transform:translateY(0%)">120</i><i class="lab r" style="font-style:normal;top:25%;transform:translateY(-120%)">110</i><i class="lab r" style="font-style:normal;top:50%;transform:translateY(-120%)">100</i><i class="lab r" style="font-style:normal;top:75%;transform:translateY(-120%)">90</i><i class="lab r" style="font-style:normal;top:99%;transform:translateY(-120%)">80</i></div><div class="cur" style="display: none; left: 1049px;"></div></div>
+  <div class="mon" aria-hidden="true"><i style="left:86.94214876033058px">Feb</i><i style="left:168.08815426997245px">Mar</i><i style="left:257.9283746556474px">Apr</i><i style="left:344.8705234159779px">May</i><i style="left:434.7107438016529px">Jun</i><i style="left:521.6528925619834px">Jul</i><i style="left:611.4931129476583px">Aug</i><i style="left:701.3333333333333px">Sep</i><i style="left:788.275482093664px">Oct</i><i style="left:878.1157024793389px">Nov</i><i style="left:965.0578512396695px">Dec</i></div>
   <div class="pk"><input class="pickr" type="range" min="0" step="1" aria-label="Pick a day" max="363" aria-valuetext="Thu 31 Dec 2026. Score 26, fear. S&amp;P 500 up 5.9% since 2 Jan 2026"></div>
   <p class="legend"><i class="sw ln"></i><span>S&amp;P 500, scale on the right. It starts at 100 on 2 Jan 2026, so 105.9 means up 5.9%.</span></p>
 </section>
@@ -384,12 +388,12 @@ function draw(){
  svg.innerHTML=[.25,.75].map(f=>`<path d="M0 ${h*f}H${W}" stroke="#22263A"/>`).join('')+ms.map(m=>`<path d="M${X(+m).toFixed(1)} 0V${h}" stroke="#1B1E2D"/>`).join('')+moodChart({w:W,h,dates,score:me.score.slice(from),stock,gaps:me.gaps,daily:W<600?1.6:Math.max(2.2,W/650),X,lw:W<600?2.2:3});
  // news diamonds: one near an edge is moved inside the chart, so pointing and the card use where it is drawn
  const gr=W<600?6:Math.max(7,W/200),inside=(v,max)=>Math.max(gr+1,Math.min(max-gr-1,v));
- gems=dates.flatMap((d,i)=>NEWS.has(d)?[{d,r:gr,x:inside(X(T(d)),W),y:inside(h-h*me.score[from+i]/100,h)}]:[]);
+ gems=dates.flatMap((d,i)=>NEWS.has(d)?[{d,r:gr,x:X(T(d)),y:inside(h-h*me.score[from+i]/100,h)}]:[]);
  // and one on a scale number steps just above or below it
- gems.forEach(g=>{if(g.x<50+gr||g.x>W-50-gr)[.25,.5,.75].forEach(f=>{const a=h*f-18,z=h*f-2;if(g.y+gr>a&&g.y-gr<z)g.y=g.y<(a+z)/2?a-gr:z+gr})});
+ const IN=innerWidth<=760;if(IN)gems.forEach(g=>{if(g.x<34+gr||g.x>W-34-gr)[.25,.5,.75].forEach(f=>{const a=h*f-18,z=h*f-2;if(g.y+gr>a&&g.y-gr<z)g.y=g.y<(a+z)/2?a-gr:z+gr})});
  const tag=q('.tag');tag.textContent=me.bench;const tw=W-tag.offsetLeft+8,ys=stock.flatMap((v,i)=>X(T(dates[i]))>W-tw?[h/2-(v-100)/D*h/2,h-h*me.score[from+i]/100]:[]).concat(gems.flatMap(g=>g.x+g.r>W-tw?[g.y-g.r,g.y+g.r]:[])),up=Math.min(...ys)-32;tag.style.top=(up>0?up:Math.max(...ys)+10)+'px';
  notes(dates,me.score.slice(from),stock,h);
- const lab=(a,s)=>a.map((v,i)=>`<i class="lab" style="font-style:normal;${s}:var(--g);top:${[1,25,50,75,99][i]}%;transform:translateY(${i?-120:0}%)">${v}</i>`).join('');
+ const lab=(a,s)=>a.map((v,i)=>`<i class="lab ${s[0]}" style="font-style:normal;top:${[1,25,50,75,99][i]}%;transform:translateY(${i?-120:0}%)">${v}</i>`).join('');
  q('.axes').innerHTML=lab([100,75,50,25,0],'left')+lab([100+D,100+D/2,100,100-D/2,100-D],'right');
  const step=W<600&&ms.length>7?3:1;
  q('.mon').innerHTML=ms.filter((m,i)=>i%step===0&&X(+m)<W-28).map(m=>`<i style="left:${X(+m)}px">${MON[m.getUTCMonth()]}${m.getUTCMonth()===0&&W/ms.length*step>70?' '+m.getUTCFullYear():''}</i>`).join('');
@@ -398,7 +402,7 @@ function draw(){
 // handwritten notes on the lowest and highest score of the period, placed where they cover the least
 let marks=[],gems=[];
 function notes(dates,score,stock,h){
- plot.querySelectorAll('.note').forEach(e=>e.remove());const tag=q('.tag'),used=[[tag.offsetLeft-6,tag.offsetTop-4,W,tag.offsetTop+28],[0,0,70,h],[W-76,0,W,h]];marks=[];const bare=[];
+ plot.querySelectorAll('.note').forEach(e=>e.remove());const tag=q('.tag'),used=[[tag.offsetLeft-6,tag.offsetTop-4,W,tag.offsetTop+28],...(innerWidth<=760?[[0,0,34,h],[W-34,0,W,h]]:[])];marks=[];const bare=[];
  const P=dates.map((d,i)=>[X(T(d)),h-h*score[i]/100,h/2-(stock[i]-100)/D*h/2]),mn=score.indexOf(Math.min(...score)),mx=score.indexOf(Math.max(...score));
  [[mn,'most fearful'],[mx,'greediest']].forEach(([i,t])=>{
   const e=document.createElement('span');e.className='note';e.textContent=`${t}, ${W<600?'':score[i]+' on '}${dayText(dates[i])}`;e.setAttribute('aria-hidden','true');plot.append(e);
@@ -448,8 +452,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel!==null){sel=nul
 // a click or tap anywhere else goes back to the latest score
 document.addEventListener('click',e=>{if(sel!==null&&!e.target.closest('.plot,.pickr,.ev')){sel=null;show()}});
 root.querySelectorAll('.range button').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('.range button').forEach(x=>x.setAttribute('aria-pressed',x===b));halt();const f0=from,f1=startOf(me,+b.dataset.m);if(f0===f1)return;sel=null;q('.cur').style.display='none';
- const fin=()=>{zoom=null;from=f1;plot.style.overflow='';[q('.tag'),...marks].forEach(e=>e.style.opacity='');draw()};if(STILL)return fin();
- const a=T(me.dates[f0]),z=T(me.dates[f1]),lo=Math.min(f0,f1);from=f1;plot.style.overflow='hidden';[q('.tag'),...marks].forEach(e=>e.style.opacity=0);
+ const fin=()=>{zoom=null;from=f1;svg.style.overflow='';[q('.tag'),...marks].forEach(e=>e.style.opacity='');draw()};if(STILL)return fin();
+ const a=T(me.dates[f0]),z=T(me.dates[f1]),lo=Math.min(f0,f1);from=f1;svg.style.overflow='hidden';[q('.tag'),...marks].forEach(e=>e.style.opacity=0);
  zoom=run(550,p=>frame(lo,a+(z-a)*p,me.stock[f0]+(me.stock[f1]-me.stock[f0])*p),fin,ease)}));
 // what was in the news on this market's turning points
 q('.ev').innerHTML=EVENTS.filter(e=>e.m.includes(ME)&&me.dates.includes(e.d)).reverse().slice(0,4).map(e=>`<li><h3><button type="button" data-d="${e.d}" aria-label="Show ${fmt(e.d)} on the chart">${fmt(e.d,false)}</button></h3><p>${e.t}</p><p class="by">Score ${me.score[me.dates.indexOf(e.d)]}. <a href="${e.u}" target="_blank" rel="noopener">${e.s}</a>${e.u2?` and <a href="${e.u2}" target="_blank" rel="noopener">${e.s2}</a>`:''}</p></li>`).join('');
