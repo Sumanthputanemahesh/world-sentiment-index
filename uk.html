@@ -163,7 +163,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0A0B
 <div class="scr one" style="scroll-snap-align: start; scroll-snap-stop: always;">
 <section class="now"><b class="num">39</b><div><h1>The United Kingdom is in fear</h1><p class="past">Score at the close of 31 Dec 2026. It was 64 a week earlier, 46 a month earlier and 63 a year earlier. 0 is extreme fear, 100 is extreme greed.</p></div></section>
 <section class="hero dark">
-  <div class="ctl"><p class="read">Point at or touch the chart to see any day.</p><div class="tools"><button type="button" class="btn play" aria-label="Play this period"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"></path></svg><span>Play</span></button><div class="range" role="group" aria-label="Period shown"><button type="button" data-m="3" aria-pressed="false">3 months</button><button type="button" data-m="6" aria-pressed="false">6 months</button><button type="button" data-m="12" aria-pressed="true">1 year</button></div></div></div>
+  <div class="ctl"><p class="read">Each dot is one trading day. Point at one to see it.</p><div class="tools"><button type="button" class="btn play" aria-label="Play this period"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"></path></svg><span>Play</span></button><div class="range" role="group" aria-label="Period shown"><button type="button" data-m="3" aria-pressed="false">3 months</button><button type="button" data-m="6" aria-pressed="false">6 months</button><button type="button" data-m="12" aria-pressed="true">1 year</button></div></div></div>
   <div class="plot"><svg aria-hidden="true" viewBox="0 0 1200 211"></svg><span class="tag" aria-hidden="true" style="top: 19.062px;">FTSE 100</span><div class="axes" aria-hidden="true"><i class="lab" style="font-style:normal;left:var(--g);top:1%;transform:translateY(0%)">100</i><i class="lab" style="font-style:normal;left:var(--g);top:25%;transform:translateY(-120%)">75</i><i class="lab" style="font-style:normal;left:var(--g);top:50%;transform:translateY(-120%)">50</i><i class="lab" style="font-style:normal;left:var(--g);top:75%;transform:translateY(-120%)">25</i><i class="lab" style="font-style:normal;left:var(--g);top:99%;transform:translateY(-120%)">0</i><i class="lab" style="font-style:normal;right:var(--g);top:1%;transform:translateY(0%)">120</i><i class="lab" style="font-style:normal;right:var(--g);top:25%;transform:translateY(-120%)">110</i><i class="lab" style="font-style:normal;right:var(--g);top:50%;transform:translateY(-120%)">100</i><i class="lab" style="font-style:normal;right:var(--g);top:75%;transform:translateY(-120%)">90</i><i class="lab" style="font-style:normal;right:var(--g);top:99%;transform:translateY(-120%)">80</i></div><div class="cur" style="display: none; left: 1197px;"></div></div>
   <div class="mon" aria-hidden="true"><i style="left:99.17355371900827px">Feb</i><i style="left:191.73553719008265px">Mar</i><i style="left:294.21487603305786px">Apr</i><i style="left:393.3884297520661px">May</i><i style="left:495.86776859504135px">Jun</i><i style="left:595.0413223140496px">Jul</i><i style="left:697.5206611570247px">Aug</i><i style="left:800px">Sep</i><i style="left:899.1735537190083px">Oct</i><i style="left:1001.6528925619834px">Nov</i><i style="left:1100.8264462809918px">Dec</i></div>
   <div class="pk"><input class="pickr" type="range" min="0" step="1" aria-label="Pick a day" max="363" aria-valuetext="Thu 31 Dec 2026. Score 39, fear. FTSE 100 up 10.1% since 2 Jan 2026"></div>
@@ -299,7 +299,7 @@ function notes(dates,score,stock,h){
  plot.querySelectorAll('.note').forEach(e=>e.remove());const tag=q('.tag'),used=[[tag.offsetLeft-6,tag.offsetTop-4,W,tag.offsetTop+28],[0,0,70,h],[W-76,0,W,h]];marks=[];
  const P=dates.map((d,i)=>[X(T(d)),h-h*score[i]/100,h/2-(stock[i]-100)/D*h/2]),mn=score.indexOf(Math.min(...score)),mx=score.indexOf(Math.max(...score));
  [[mn,'most fearful'],[mx,'greediest']].forEach(([i,t])=>{
-  const e=document.createElement('span');e.className='note';e.textContent=`${t}, ${dayText(dates[i])}`;e.setAttribute('aria-hidden','true');plot.append(e);
+  const e=document.createElement('span');e.className='note';e.textContent=`${t}, ${score[i]} on ${dayText(dates[i])}`;e.setAttribute('aria-hidden','true');plot.append(e);
   const w=e.offsetWidth,H=e.offsetHeight,[px,py]=P[i];let best=null;
   for(let y=4;y<h-H-4;y+=8)for(let x=2;x<=W-w-2;x+=10){const cx=Math.max(x,Math.min(px,x+w)),cy=Math.max(y,Math.min(py,y+H)),gap=Math.hypot(cx-px,cy-py);if(gap<24)continue;
    let c=gap*.5;P.forEach(p=>{if(p[0]>x-5&&p[0]<x+w+5){if(p[2]>y-7&&p[2]<y+H+7)c+=60;const a=Math.min(p[1],h/2),b=Math.max(p[1],h/2);if(a<y+H+2&&b>y-2)c+=10}});
@@ -309,9 +309,24 @@ function notes(dates,score,stock,h){
   // arrow from the nearest edge of the note to the day
   const side=px<x-8?-1:px>x+w+8?1:0,sx=side<0?x-5:side>0?x+w+5:Math.max(x+10,Math.min(px,x+w-10)),sy=side?y+H/2:py>y?y+H:y-2,L=Math.hypot(px-sx,py-sy)||1,ex=px-(px-sx)/L*7,ey=py-(py-sy)/L*7,mxp=(sx+ex)/2-(ey-sy)*.18,myp=(sy+ey)/2+(ex-sx)*.18,an=Math.atan2(ey-myp,ex-mxp),hd=k=>`${(ex-9*Math.cos(an+k)).toFixed(1)} ${(ey-9*Math.sin(an+k)).toFixed(1)}`,d=`M${sx} ${sy}Q${mxp} ${myp} ${ex} ${ey}M${hd(.5)}L${ex} ${ey}L${hd(-.5)}`;
   svg.insertAdjacentHTML('beforeend',`<g class="ar"><path d="${d}" class="arrow" style="stroke:#0A0B0F;stroke-width:5"/><path d="${d}" class="arrow"/></g>`);
-  marks.push(e,svg.lastElementChild)})}
+  used.push([Math.min(sx,px)-4,Math.min(sy,py)-4,Math.max(sx,px)+4,Math.max(sy,py)+4]);marks.push(e,svg.lastElementChild)});
+ points(P,score,mn,mx,used,h)}
+// one dot for every trading day, and the score written at the larger turning points
+function points(P,score,mn,mx,used,h){
+ const gap=W/P.length,rad=Math.min(5,gap*.34);let s='';
+ if(gap>=3.4)s+=P.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${rad.toFixed(1)}" fill="${score[i]>=50?'#DDFF8A':'#A9BCFF'}"/>`).join('');
+ // a turning point is a high or low followed by a move of at least 25 points the other way
+ const turn=[];let hi=0,lo=0,dir=0;score.forEach((v,i)=>{if(v>score[hi])hi=i;if(v<score[lo])lo=i;
+  if(dir>=0&&score[hi]-v>=25){turn.push([hi,1]);dir=-1;lo=i;hi=i}else if(dir<=0&&v-score[lo]>=25){turn.push([lo,0]);dir=1;hi=i;lo=i}});
+ const fs=W<600?14:Math.max(16,Math.min(26,W*.011)),box=used.slice();
+ turn.filter(a=>a[0]!==mn&&a[0]!==mx).sort((a,b)=>Math.abs(score[b[0]]-50)-Math.abs(score[a[0]]-50)).forEach(([i,up])=>{
+  const [x,y]=P[i],w=fs*.62*String(score[i]).length,cx=Math.max(w/2+4,Math.min(W-w/2-4,x));
+  const top=up?y-fs-5:y+6,b=[cx-w/2,top,cx+w/2,top+fs];
+  if(b[1]<2||b[3]>h-2||box.some(u=>b[0]<u[2]+4&&b[2]>u[0]-4&&b[1]<u[3]+2&&b[3]>u[1]-2)||P.some((p,k)=>{const q=P[k+1];if(!q||q[0]<b[0]-3||p[0]>b[2]+3)return false;return Math.min(p[2],q[2])<b[3]+2&&Math.max(p[2],q[2])>b[1]-2}))return;
+  box.push(b);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(3.5,rad*1.5).toFixed(1)}" fill="#fff"/><text x="${cx.toFixed(1)}" y="${(top+fs*.84).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="${fs.toFixed(1)}" font-weight="700" style="font-family:inherit">${score[i]}</text>`});
+ svg.insertAdjacentHTML('beforeend',`<g aria-hidden="true">${s}</g>`)}
 function show(){const i=sel===null?n:sel,v=me.score[i],b=BANDS[band(v)],c=q('.cur'),day=WD[new Date(T(me.dates[i])).getUTCDay()]+' '+fmt(me.dates[i]);
- q('.read').innerHTML=sel===null?'Point at or touch the chart to see any day.':`<b>${day}</b><span>Score <b>${v}</b> <em style="color:${b[2]}">${b[0]}</em></span><span>${me.bench} ${change(me.stock[i],me.stock[from])} since ${fmt(me.dates[from])}</span>`;
+ q('.read').innerHTML=sel===null?(W/(n-from+1)>=3.4?'Each dot is one trading day. Point at one to see it.':'Point at or touch the chart to see any day.'):`<b>${day}</b><span>Score <b>${v}</b> <em style="color:${b[2]}">${b[0]}</em></span><span>${me.bench} ${change(me.stock[i],me.stock[from])} since ${fmt(me.dates[from])}</span>`;
  c.style.display=sel===null?'none':'block';c.style.left=Math.max(2,Math.min(W-3,X(T(me.dates[i]))))+'px';
  syncSlider(q('.pickr'),me.dates.slice(from),i-from,`${day}. Score ${v}, ${b[0].toLowerCase()}. ${me.bench} ${change(me.stock[i],me.stock[from])} since ${fmt(me.dates[from])}`)}
 const pick=e=>{const x=e.clientX-plot.getBoundingClientRect().left;let g=1e9;for(let i=from;i<=n;i++){const d=Math.abs(X(T(me.dates[i]))-x);if(d<g){g=d;sel=i}}show()};
