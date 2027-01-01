@@ -143,7 +143,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0A0B
 .others a b{display:block;font-size:1.9em;line-height:.85;font-weight:900}.others a:hover{text-decoration:underline;text-decoration-thickness:4px}
 @media(max-width:900px){.inside{grid-template-columns:1fr}}
 @media(max-width:760px){.comps div{display:block;padding-bottom:20px}.now{display:block}.num{display:block;font-size:52vw;line-height:.76;margin-bottom:18px}.now h1{font-size:clamp(44px,14vw,96px)}
-.tools{width:100%}.play{width:46px;padding:0;justify-content:center;flex:none}.play span{display:none}.range{flex:1}.range button{flex:1;padding:0 4px}
+.tools{width:100%}.range{flex:1}.range button{flex:1;padding:0 4px}
 .read{min-height:58px;align-content:flex-start;font-size:18px}.read>b{width:100%}.others a{padding:16px 12px}.others a:first-child{padding-left:16px}.days ul{display:grid}}
 
 @media(min-width:901px) and (min-aspect-ratio:5/4) and (min-height:600px){.num{font-size:min(25vw,34vh,620px)}.now{padding-bottom:clamp(14px,2.4vh,44px)}.now h1{font-size:clamp(46px,min(7vw,9.5vh),176px)}.past{font-size:clamp(17px,min(1.5vw,2.6vh),32px)}
@@ -163,7 +163,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0A0B
 <div class="scr one" style="scroll-snap-align: start; scroll-snap-stop: always;">
 <section class="now"><b class="num">64</b><div><h1>Germany is in greed</h1><p class="past">Score at the close of 30 Dec 2026. It was 79 a week earlier, 32 a month earlier and 66 a year earlier. 0 is extreme fear, 100 is extreme greed.</p></div></section>
 <section class="hero dark">
-  <div class="ctl"><p class="read">Point at or touch the chart to see any day.</p><div class="tools"><button type="button" class="btn play" aria-label="Play this period"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"></path></svg><span>Play</span></button><div class="range" role="group" aria-label="Period shown"><button type="button" data-m="3" aria-pressed="false">3 months</button><button type="button" data-m="6" aria-pressed="false">6 months</button><button type="button" data-m="12" aria-pressed="true">1 year</button></div></div></div>
+  <div class="ctl"><p class="read">Point at or touch the chart to see any day.</p><div class="tools"><div class="range" role="group" aria-label="Period shown"><button type="button" data-m="3" aria-pressed="false">3 months</button><button type="button" data-m="6" aria-pressed="false">6 months</button><button type="button" data-m="12" aria-pressed="true">1 year</button></div></div></div>
   <div class="plot"><svg aria-hidden="true" viewBox="0 0 1200 211"></svg><span class="tag" aria-hidden="true" style="top: 12.31px;">DAX</span><div class="axes" aria-hidden="true"><i class="lab" style="font-style:normal;left:var(--g);top:1%;transform:translateY(0%)">100</i><i class="lab" style="font-style:normal;left:var(--g);top:25%;transform:translateY(-120%)">75</i><i class="lab" style="font-style:normal;left:var(--g);top:50%;transform:translateY(-120%)">50</i><i class="lab" style="font-style:normal;left:var(--g);top:75%;transform:translateY(-120%)">25</i><i class="lab" style="font-style:normal;left:var(--g);top:99%;transform:translateY(-120%)">0</i><i class="lab" style="font-style:normal;right:var(--g);top:1%;transform:translateY(0%)">120</i><i class="lab" style="font-style:normal;right:var(--g);top:25%;transform:translateY(-120%)">110</i><i class="lab" style="font-style:normal;right:var(--g);top:50%;transform:translateY(-120%)">100</i><i class="lab" style="font-style:normal;right:var(--g);top:75%;transform:translateY(-120%)">90</i><i class="lab" style="font-style:normal;right:var(--g);top:99%;transform:translateY(-120%)">80</i></div><div class="cur" style="display: none; left: 1197px;"></div></div>
   <div class="mon" aria-hidden="true"><i style="left:99.4475138121547px">Feb</i><i style="left:192.26519337016575px">Mar</i><i style="left:295.02762430939225px">Apr</i><i style="left:394.47513812154693px">May</i><i style="left:497.23756906077347px">Jun</i><i style="left:596.6850828729282px">Jul</i><i style="left:699.4475138121547px">Aug</i><i style="left:802.2099447513812px">Sep</i><i style="left:901.6574585635359px">Oct</i><i style="left:1004.4198895027624px">Nov</i><i style="left:1103.8674033149173px">Dec</i></div>
   <div class="pk"><input class="pickr" type="range" min="0" step="1" aria-label="Pick a day" max="362" aria-valuetext="Wed 30 Dec 2026. Score 64, greed. DAX up 8.3% since 2 Jan 2026"></div>
@@ -259,7 +259,6 @@ function syncSlider(el,dates,i,text){el.max=(T(dates[dates.length-1])-T(dates[0]
 function staleNote(root){if(isStale()){const p=root.querySelector('.stale');p.hidden=false;p.textContent='Not updated since '+fmt(NEWEST)+'.'}}
 const reveal=(svg,p)=>{svg.style.clipPath=p>=1?'':`inset(-4px ${((1-p)*100).toFixed(2)}% -4px -4px)`};
 const show1=(els,on)=>els.forEach(e=>e.classList.toggle('hold',!on));
-const PLAY='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>',PAUSE='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>';
 function init(root){
 const q=s=>root.querySelector(s),me=DATA[ME],n=me.dates.length-1,US_OPT=ME==='uk'||ME==='germany';staleNote(root);
 const C=[['Momentum','Whether the market is running ahead of its recent trend or falling behind it.'],
@@ -297,29 +296,29 @@ function draw(){
 // handwritten notes on the lowest and highest score of the period, placed where they cover the least
 let marks=[];
 function notes(dates,score,stock,h){
- plot.querySelectorAll('.note').forEach(e=>e.remove());const tag=q('.tag'),used=[[tag.offsetLeft-6,tag.offsetTop-4,W,tag.offsetTop+28],[0,0,70,h],[W-76,0,W,h]];marks=[];
+ plot.querySelectorAll('.note').forEach(e=>e.remove());const tag=q('.tag'),used=[[tag.offsetLeft-6,tag.offsetTop-4,W,tag.offsetTop+28],[0,0,70,h],[W-76,0,W,h]];marks=[];const bare=[];
  const P=dates.map((d,i)=>[X(T(d)),h-h*score[i]/100,h/2-(stock[i]-100)/D*h/2]),mn=score.indexOf(Math.min(...score)),mx=score.indexOf(Math.max(...score));
  [[mn,'most fearful'],[mx,'greediest']].forEach(([i,t])=>{
   const e=document.createElement('span');e.className='note';e.textContent=`${t}, ${W<600?'':score[i]+' on '}${dayText(dates[i])}`;e.setAttribute('aria-hidden','true');plot.append(e);
   const w=e.offsetWidth,H=e.offsetHeight,[px,py]=P[i];let best=null;
   for(let y=4;y<h-H-4;y+=8)for(let x=2;x<=W-w-2;x+=10){const cx=Math.max(x,Math.min(px,x+w)),cy=Math.max(y,Math.min(py,y+H)),gap=Math.hypot(cx-px,cy-py);if(gap<24)continue;
    let c=gap*.5;P.forEach(p=>{if(p[0]>x-5&&p[0]<x+w+5){if(p[2]>y-7&&p[2]<y+H+7)c+=60;const a=Math.min(p[1],h/2),b=Math.max(p[1],h/2);if(a<y+H+2&&b>y-2)c+=10}});
-   if(used.some(u=>x<u[2]+6&&x+w>u[0]-6&&y<u[3]+6&&y+H>u[1]-6))c+=1e4;for(let k=0;k<=1;k+=.1){const ax=cx+(px-cx)*k,ay=cy+(py-cy)*k;if(used.some(u=>ax>u[0]-5&&ax<u[2]+5&&ay>u[1]-5&&ay<u[3]+5)){c+=5e3;break}}if(!best||c<best.c)best={c,x,y}}
-  if(best.c>=1e4){e.remove();return} // no free spot on a tiny chart
+   if(used.some(u=>x<u[2]+6&&x+w>u[0]-6&&y<u[3]+6&&y+H>u[1]-6))c+=1e4;for(let k=0;k<=1;k+=.1){const ax=cx+(px-cx)*k,ay=cy+(py-cy)*k;if(used.some(u=>ax>u[0]-5&&ax<u[2]+5&&ay>u[1]-5&&ay<u[3]+5)){c+=5e3;break}}if(!best||c<best.c)best={c,x,y,gap}}
+  if(best.c>=1e4||best.gap>130){e.remove();bare.push([i,t==='greediest'?1:0]);return} // no free spot near the day on a small chart: its score is written instead
   const {x,y}=best;e.style.left=x+'px';e.style.top=y+'px';used.push([x,y,x+w,y+H]);
   // arrow from the nearest edge of the note to the day
   const side=px<x-8?-1:px>x+w+8?1:0,sx=side<0?x-5:side>0?x+w+5:Math.max(x+10,Math.min(px,x+w-10)),sy=side?y+H/2:py>y?y+H:y-2,L=Math.hypot(px-sx,py-sy)||1,ex=px-(px-sx)/L*7,ey=py-(py-sy)/L*7,mxp=(sx+ex)/2-(ey-sy)*.18,myp=(sy+ey)/2+(ex-sx)*.18,an=Math.atan2(ey-myp,ex-mxp),hd=k=>`${(ex-9*Math.cos(an+k)).toFixed(1)} ${(ey-9*Math.sin(an+k)).toFixed(1)}`,d=`M${sx} ${sy}Q${mxp} ${myp} ${ex} ${ey}M${hd(.5)}L${ex} ${ey}L${hd(-.5)}`;
   svg.insertAdjacentHTML('beforeend',`<g class="ar"><path d="${d}" class="arrow" style="stroke:#0A0B0F;stroke-width:5"/><path d="${d}" class="arrow"/></g>`);
   used.push([Math.min(sx,px)-4,Math.min(sy,py)-4,Math.max(sx,px)+4,Math.max(sy,py)+4]);marks.push(e,svg.lastElementChild)});
- points(P,score,mn,mx,used,h)}
+ points(P,score,mn,mx,used,h,bare)}
 // the score written at the larger turning points
-function points(P,score,mn,mx,used,h){
+function points(P,score,mn,mx,used,h,bare){
  const gap=W/P.length,rad=Math.min(5,gap*.34);let s='';
  // a turning point is a high or low followed by a move of at least 25 points the other way
  const turn=[];let hi=0,lo=0,dir=0;score.forEach((v,i)=>{if(v>score[hi])hi=i;if(v<score[lo])lo=i;
   if(dir>=0&&score[hi]-v>=25){turn.push([hi,1]);dir=-1;lo=i;hi=i}else if(dir<=0&&v-score[lo]>=25){turn.push([lo,0]);dir=1;hi=i;lo=i}});
  const fs=W<600?14:Math.max(16,Math.min(26,W*.011)),box=used.slice();
- turn.filter(a=>a[0]!==mn&&a[0]!==mx).sort((a,b)=>Math.abs(score[b[0]]-50)-Math.abs(score[a[0]]-50)).forEach(([i,up])=>{
+ [...bare,...turn.filter(a=>a[0]!==mn&&a[0]!==mx)].sort((a,b)=>Math.abs(score[b[0]]-50)-Math.abs(score[a[0]]-50)).forEach(([i,up])=>{
   const [x,y]=P[i],w=fs*.62*String(score[i]).length,cx=Math.max(w/2+4,Math.min(W-w/2-4,x));
   const top=up?y-fs-5:y+6,b=[cx-w/2,top,cx+w/2,top+fs];
   if(b[1]<2||b[3]>h-2||box.some(u=>b[0]<u[2]+4&&b[2]>u[0]-4&&b[1]<u[3]+2&&b[3]>u[1]-2)||P.some((p,k)=>{const q=P[k+1];if(!q||q[0]<b[0]-3||p[0]>b[2]+3)return false;return Math.min(p[2],q[2])<b[3]+2&&Math.max(p[2],q[2])>b[1]-2}))return;
@@ -330,17 +329,14 @@ function show(){const i=sel===null?n:sel,v=me.score[i],b=BANDS[band(v)],c=q('.cu
  c.style.display=sel===null?'none':'block';c.style.left=Math.max(2,Math.min(W-3,X(T(me.dates[i]))))+'px';
  syncSlider(q('.pickr'),me.dates.slice(from),i-from,`${day}. Score ${v}, ${b[0].toLowerCase()}. ${me.bench} ${change(me.stock[i],me.stock[from])} since ${fmt(me.dates[from])}`)}
 const pick=e=>{const x=e.clientX-plot.getBoundingClientRect().left;let g=1e9;for(let i=from;i<=n;i++){const d=Math.abs(X(T(me.dates[i]))-x);if(d<g){g=d;sel=i}}show()};
-const btn=q('.play'),face=()=>{btn.innerHTML=(job?PAUSE:PLAY)+`<span>${job?'Pause':'Play'}</span>`;btn.setAttribute('aria-label',job?'Pause':'Play this period')};
-const halt=()=>{if(zoom){zoom.end();zoom=null}if(job){job.stop();job=null;reveal(svg,1);[q('.tag'),...marks].forEach(e=>e.style.opacity='');show1(marks,true);face()}};
-btn.addEventListener('click',()=>{if(job){halt();show();return}if(zoom)zoom.end();
- const a=sel===null||sel>=n?from:sel,p0=(T(me.dates[a])-t0)/(t1-t0);let at=-1;[q('.tag'),...marks].forEach(e=>e.style.opacity=0);
- job=run(Math.max(3000,12000*(n-a)/n),p=>{const x=p0+(1-p0)*p;reveal(svg,x);let i=Math.max(at,a);while(i<n&&T(me.dates[i+1])<=t0+x*(t1-t0))i++;if(i!==at){at=sel=i;show()}},()=>{job=null;sel=null;[q('.tag'),...marks].forEach(e=>e.style.opacity='');face();show()});face()});
-face();
+const halt=()=>{if(zoom){zoom.end();zoom=null}if(job){job.stop();job=null;reveal(svg,1);[q('.tag'),...marks].forEach(e=>e.style.opacity='');show1(marks,true)}};
 function intro(){if(STILL)return;const tag=q('.tag');show1(marks,false);tag.style.opacity=0;
  job=run(1000,p=>reveal(svg,p),()=>{job=null;draw();tag.style.opacity='';show1(marks,true)},ease)}
 plot.addEventListener('pointermove',e=>{if(!job)pick(e)});plot.addEventListener('pointerdown',e=>{halt();pick(e)});
 plot.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!job){sel=null;show()}});
-dateSlider(q('.pickr'),()=>({dates:me.dates.slice(from),at:(sel===null?n:sel)-from}),i=>{halt();sel=i===null?null:i+from;show()});
+dateSlider(q('.pickr'),()=>({dates:me.dates.slice(from),at:(sel===null?n:sel)-from}),i=>{halt();sel=i===null||i+from===n?null:i+from;show()});
+// a click or tap anywhere else goes back to the latest score
+document.addEventListener('click',e=>{if(sel!==null&&!e.target.closest('.plot,.pickr,.ev')){sel=null;show()}});
 root.querySelectorAll('.range button').forEach(b=>b.addEventListener('click',()=>{root.querySelectorAll('.range button').forEach(x=>x.setAttribute('aria-pressed',x===b));halt();const f0=from,f1=startOf(me,+b.dataset.m);if(f0===f1)return;sel=null;q('.cur').style.display='none';
  const fin=()=>{zoom=null;from=f1;plot.style.overflow='';[q('.tag'),...marks].forEach(e=>e.style.opacity='');draw()};if(STILL)return fin();
  const a=T(me.dates[f0]),z=T(me.dates[f1]),lo=Math.min(f0,f1);from=f1;plot.style.overflow='hidden';[q('.tag'),...marks].forEach(e=>e.style.opacity=0);
