@@ -295,5 +295,7 @@ opening(root,()=>{if(STILL)return;setTimeout(()=>run(900,p=>place(p),null,ease),
 }
 
 init(document.querySelector('.root'))</script>
+<script>document.addEventListener('click',e=>{const a=e.target.closest('a[href],button');if(!a||!window.goatcounter||!goatcounter.count)return;const h=a.getAttribute('href'),t=h===null?'button '+a.textContent.trim():h.startsWith('mailto:')?'email':h==='./'?'home':h.replace('.html','').replace('#',' '),n='click: home to '+t;goatcounter.count({path:n,title:n,event:true})},true);</script>
+<script data-goatcounter="https://sumanth.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

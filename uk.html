@@ -299,7 +299,7 @@ function notes(dates,score,stock,h){
  plot.querySelectorAll('.note').forEach(e=>e.remove());const tag=q('.tag'),used=[[tag.offsetLeft-6,tag.offsetTop-4,W,tag.offsetTop+28],[0,0,70,h],[W-76,0,W,h]];marks=[];
  const P=dates.map((d,i)=>[X(T(d)),h-h*score[i]/100,h/2-(stock[i]-100)/D*h/2]),mn=score.indexOf(Math.min(...score)),mx=score.indexOf(Math.max(...score));
  [[mn,'most fearful'],[mx,'greediest']].forEach(([i,t])=>{
-  const e=document.createElement('span');e.className='note';e.textContent=`${t}, ${score[i]} on ${dayText(dates[i])}`;e.setAttribute('aria-hidden','true');plot.append(e);
+  const e=document.createElement('span');e.className='note';e.textContent=`${t}, ${W<600?'':score[i]+' on '}${dayText(dates[i])}`;e.setAttribute('aria-hidden','true');plot.append(e);
   const w=e.offsetWidth,H=e.offsetHeight,[px,py]=P[i];let best=null;
   for(let y=4;y<h-H-4;y+=8)for(let x=2;x<=W-w-2;x+=10){const cx=Math.max(x,Math.min(px,x+w)),cy=Math.max(y,Math.min(py,y+H)),gap=Math.hypot(cx-px,cy-py);if(gap<24)continue;
    let c=gap*.5;P.forEach(p=>{if(p[0]>x-5&&p[0]<x+w+5){if(p[2]>y-7&&p[2]<y+H+7)c+=60;const a=Math.min(p[1],h/2),b=Math.max(p[1],h/2);if(a<y+H+2&&b>y-2)c+=10}});
@@ -362,5 +362,7 @@ if(document.fonts)document.fonts.load("27px 'Nanum Pen Script'").then(()=>{if(!j
 }
 
 init(document.querySelector('.root'))</script>
+<script>document.addEventListener('click',e=>{const a=e.target.closest('a[href],button');if(!a||!window.goatcounter||!goatcounter.count)return;const h=a.getAttribute('href'),t=h===null?'button '+a.textContent.trim():h.startsWith('mailto:')?'email':h==='./'?'home':h.replace('.html','').replace('#',' '),n='click: uk to '+t;goatcounter.count({path:n,title:n,event:true})},true);</script>
+<script data-goatcounter="https://sumanth.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
