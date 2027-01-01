@@ -91,6 +91,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0A0B
 .load.gone{display:none}
 @keyframes clear{to{visibility:hidden}}
 .hold{visibility:hidden}
+.nc{position:absolute;z-index:4;width:min(25em,calc(100% - 24px));background:#fff;color:#0A0B0F;padding:12px 16px 10px;font-size:clamp(16px,1.1vw,24px);line-height:1.35;pointer-events:none;box-shadow:0 0 0 2px #0A0B0F}
+.nc b{display:block;font-weight:700}.nc p{margin-top:2px}.nc .by{font-size:.88em;color:#3A4152;margin-top:4px}
+.nc.held{pointer-events:auto;cursor:auto}.nc a{color:#0A0B0F;font-weight:600;display:inline-block;padding:6px 0}.dark .nc a:focus-visible{outline-color:#0A0B0F}
+.sw.gem{width:11px;height:11px;background:#fff;transform:rotate(45deg);margin:0 12px 0 4px}
 .foot small:only-child{margin:0}
 @media(max-width:760px){.root{font-size:17px}.head{display:block;padding:0;font-size:17px}.head>a{font-size:30px;min-height:54px;padding:0 var(--g)}.head nav{padding:0 calc(var(--g) - 9px);padding-bottom:6px}.head nav::before{left:var(--g);right:var(--g);top:0;bottom:auto;width:auto;height:3px}.head nav a{min-height:50px;padding:0 9px}.ev{gap:16px}.ev li{display:block}.ev p{margin-top:2px}.ev .by{line-height:1.3}.foot{display:block}.foot small{display:block;margin-top:20px}}
 @media(max-width:350px){.head nav a{padding:0 7px}.head nav{padding:0 9px}.root .bands div{font-size:12px;letter-spacing:-.04em}.root .note{font-size:21px}}
@@ -118,6 +122,72 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0A0B
 @media(min-width:901px) and (min-aspect-ratio:5/4) and (min-height:600px){.about{padding:0}.about .scr{padding:clamp(14px,3vh,44px) var(--g)}.about h1{font-size:clamp(56px,min(7vw,13vh),180px);margin-bottom:clamp(14px,3vh,56px)}
 .about .txt{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.txt section{margin-top:0}.about .txt h2{font-size:clamp(30px,min(2.9vw,5vh),64px)}.txt .big{font-size:clamp(26px,min(2.9vw,5vh),62px)}
 .txt section:not(.big)>p{font-size:clamp(17px,min(1.1vw,2.1vh),27px);line-height:1.42;max-width:72ch}.txt section>p+p{margin-top:8px}.txt a{padding:4px 0}}
+/* upright phones and tablets: every section fills the screen and one swipe moves one section (see screens() in motion.js) */
+@media (max-width:900px) and (orientation:portrait) and (min-height:560px){
+.first,.year,.newsy,.now,.hero,.inside,main:not(.about)>.scr.end{min-height:100vh;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column}
+.first,.now{min-height:calc(100vh - var(--head,110px));min-height:calc(100svh - var(--head,110px));min-height:calc(100dvh - var(--head,110px));scroll-margin-top:var(--head,110px)}
+.plot{min-height:0}.plot svg{position:absolute;inset:0}
+h2{font-size:clamp(30px,5.4vh,60px)}
+
+/* home: headline and field */
+.lead{gap:1vh;padding:1.4vh var(--g) 1.6vh}.lead h1{font-size:clamp(38px,min(12.5vw,7.4vh),96px)}
+.why{font-size:clamp(16px,2.1vh,22px);line-height:1.35}.why .news{display:none}
+.field{flex:1 0 270px;height:auto}
+/* the five moods under the field: on narrow phones the slim Neutral band needs the condensed face */
+@media (max-width:560px){.bands div,.bands div:first-child{font-family:var(--big);font-size:16px}.bands div:first-child{padding-left:8px}.bands div+div{padding-left:3px;letter-spacing:0}.bands small{font-size:13px}}
+@media (min-width:561px){.bands div,.bands div:first-child{font-size:16px}.bands small{font-size:13px}}
+/* home: the four charts */
+.year{padding:1.4vh 0 1vh}.yh{gap:2px 12px;margin-bottom:.8vh}.yh h2{font-size:clamp(30px,4.6vh,56px)}.when{font-size:clamp(14px,1.8vh,20px);line-height:1.3}
+.rows{flex:1;display:flex;flex-direction:column;gap:.6vh;min-height:0}.row{margin:0;flex:1 1 0;display:flex;flex-direction:column;min-height:0}.row:first-child{flex-grow:1.35}
+.rh{gap:0 .45em;padding-bottom:2px;line-height:1.15}.rh a,.rh b,.row:first-child .rh a,.row:first-child .rh b{font-size:clamp(23px,3.2vh,40px);padding:1px 0}
+.rh span,.rh .st{font-size:clamp(13px,1.6vh,18px)}.rh .st{width:auto;margin-left:auto}
+.row .plot,.row:first-child .plot{flex:1;height:auto;min-height:30px}
+/* narrow phones: mood and index change stack beside the name, which gives each chart more height */
+@media (max-width:560px){.rh{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center}.rh b,.rh a{grid-row:1/3}.rh span.md,.rh span.st{grid-column:3;text-align:right;width:auto;margin:0}}
+/* the card goes just outside its chart, under the top one and above the others, so it never covers the diamond (newsCard() writes top inline) */
+.row:first-child .nc{top:calc(100% + 2px)!important}.row+.row .nc{top:auto!important;bottom:calc(100% + 2px)}
+.year .pickr{height:clamp(32px,5vh,44px)}.year .legend{font-size:clamp(13px,1.6vh,17px);line-height:1.25;gap:0 14px;padding-top:2px}
+/* news, home and country */
+.newsy{padding:2vh var(--g)}.newsy h2{margin-bottom:1vh}.newsy .ev{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:1vh}
+.ev li{display:grid;grid-template-columns:clamp(66px,17.5vw,120px) minmax(0,1fr);gap:0 12px;align-items:start}.ev li:nth-child(n+5){display:none}
+.ev h3{grid-row:1/3;white-space:nowrap;font-size:clamp(24px,3.4vh,40px)}.ev h3 button{min-height:44px;padding:0;vertical-align:top}
+.ev p{font-size:clamp(16px,2.1vh,23px);line-height:1.3;margin:0}.ev p.by{grid-column:2;font-size:clamp(13px,1.6vh,17px);line-height:1.3;margin-top:.4vh}.ev .by a{padding:2px 0}
+
+/* country: score */
+.now{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:2vh;padding:2vh var(--g) 4vh}
+.num{display:flex;flex:1;align-items:center;font-size:min(96vw,47vh);line-height:.76;margin:0}
+.now h1{font-size:clamp(44px,min(14vw,10vh),112px)}.past{font-size:clamp(17px,2.4vh,26px);margin-top:.6em}
+/* country: chart */
+.hero{padding:1.4vh 0 1.2vh}.ctl{gap:1vh;margin-bottom:1vh}.read{min-height:58px;font-size:clamp(16px,2vh,22px);line-height:1.35}
+.hero .plot{flex:1;height:auto;min-height:220px}.hero .legend{font-size:clamp(13px,1.7vh,18px);line-height:1.3}
+/* room for the three lines a picked day takes, so the chart does not jump on the first touch */
+@media (max-width:560px){.read{min-height:4.35em}}
+/* country: components */
+.inside{display:flex;gap:1.4vh;padding:2vh var(--g)}.inside h2{font-size:clamp(30px,4.8vh,54px)}
+.comps{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.comps div{display:block;padding:0}
+.comps dt{font-size:clamp(23px,3.1vh,38px)}.comps dd{font-size:clamp(16px,1.9vh,22px);line-height:1.22}
+/* country: larger reading text where the screen has room for it */
+.newsy:has(+.inside) .ev p{font-size:clamp(16px,min(2.4vh,5vw),28px)}.newsy:has(+.inside) .ev p.by{font-size:clamp(13px,1.8vh,19px)}
+.inside .comps dd{font-size:clamp(16px,min(2.2vh,4.6vw),26px)}
+/* country: every day, facts, other markets */
+.days{flex:1;display:flex;flex-direction:column;padding-top:2vh}.stripes{flex:1;height:auto;min-height:80px;margin:1.6vh 0}
+.days ul{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:clamp(16px,2vh,22px);line-height:1.4}.facts{padding-top:1.2vh;font-size:clamp(16px,2.1vh,23px);line-height:1.38}
+.others{margin-top:2vh}.others a{padding:1.6vh 10px;font-size:clamp(23px,3.4vh,44px)}.others a:first-child{padding-left:16px}
+
+/* about: four screens (title and introduction, the score, its limits, contact and legal) */
+.about{padding:0}.about .scr,.about .txt{display:contents}
+.about h1{display:flex;align-items:flex-end;height:11vh;margin:0;padding:0 var(--g) 1vh;font-size:clamp(46px,8vh,96px);scroll-margin-top:var(--head,110px)}
+.txt section{display:flex;flex-direction:column;justify-content:center;margin:0;padding:2vh var(--g);min-height:100vh;min-height:100svh;min-height:100dvh}
+.txt section.big{min-height:calc(100vh - var(--head,110px) - 11vh);min-height:calc(100svh - var(--head,110px) - 11vh);min-height:calc(100dvh - var(--head,110px) - 11vh)}
+.txt .big{font-size:clamp(26px,min(8vw,4.6vh),48px)}.txt h2{font-size:clamp(34px,6.2vh,64px)}
+.txt section:not(.big)>p{font-size:clamp(17px,min(5.4vw,3vh),30px);line-height:1.45}
+.txt section#contact,.txt section#legal{justify-content:flex-start;min-height:0;padding-top:3vh}
+.txt section#legal{padding-top:2vh;min-height:calc(100vh - var(--contact,200px));min-height:calc(100svh - var(--contact,200px));min-height:calc(100dvh - var(--contact,200px))}
+.txt section#legal h2{font-size:clamp(30px,4.4vh,52px)}.txt section#legal>p{font-size:clamp(16px,2.3vh,24px);line-height:1.38}
+.txt a{padding:10px 0}
+/* the footer is a short last stop of its own */
+.foot{padding-top:2.4vh;padding-bottom:2vh}.foot small{font-size:16px}
+}
 
 </style>
 </head>
@@ -134,7 +204,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0A0B
 <div class="scr end" style="scroll-snap-align: start; scroll-snap-stop: always;"><div class="txt">
 <section><h2>What it can’t tell you</h2><p>The score describes the mood on a day. It does not forecast. Some of its signals come from share prices, so it will often move with the stock index, and one year is too short to prove a pattern.</p><p>The news beside the charts is what was reported that day. It is not proof of why the score moved.</p></section>
 <section id="contact"><h2>Contact</h2><p>For questions, or if you want the full version, write to me at <a href="mailto:sumanthmahesh13@gmail.com">sumanthmahesh13@gmail.com</a>.</p></section>
-<section id="legal"><h2>Disclaimer and privacy</h2><p>This site is for information and education only. Nothing on it is investment advice, research, or a recommendation to buy, sell or hold any security. I am not registered with SEBI, the FCA, the SEC or BaFin as an adviser. Past readings do not predict future returns. Readings may be revised, delayed or contain errors.</p><p>This site has no forms and sets no tracking cookies. GoatCounter counts visits and clicks without cookies. It records the page, the referring site, the browser, the screen size and the approximate location. GoatCounter counts visits and clicks without cookies. It records the page, the referring site, the browser, the screen size and the approximate location. It is hosted on GitHub Pages, which logs visitors’ IP addresses for security.</p></section>
+<section id="legal"><h2>Disclaimer and privacy</h2><p>This site is for information and education only. Nothing on it is investment advice, research, or a recommendation to buy, sell or hold any security. I am not registered with SEBI, the FCA, the SEC or BaFin as an adviser. Past readings do not predict future returns. Readings may be revised, delayed or contain errors.</p><p>This site has no forms and sets no tracking cookies. GoatCounter counts visits and clicks without cookies. It records the page, the referring site, the browser, the screen size and the approximate location. It is hosted on GitHub Pages, which logs visitors’ IP addresses for security.</p></section>
 </div></div></main><footer class="foot"><small>For information and education only. Not investment advice. NIFTY, S&amp;P 500, FTSE and DAX are trade marks of their owners, named only to describe the markets measured.</small></footer></div>
 <script>// name, colour of the mood as text on black, solid colour, text colour on the solid colour
 const BANDS=[['Extreme fear','','#8FA6FF','#2F5BFF','#fff'],['Fear','','#8FA6FF','#7C97FF','#0A0B0F'],['Neutral','','#C3C8D4','#A9B0C0','#0A0B0F'],['Greed','','#9FD12E','#9FD12E','#0A0B0F'],['Extreme greed','','#C6FF3D','#C6FF3D','#0A0B0F']];
@@ -154,15 +224,26 @@ function opening(root,start=()=>{}){
  const go=()=>setTimeout(()=>{L.classList.add('out');start();setTimeout(()=>L.classList.add('gone'),520)},260);
  const f=document.fonts;Promise.race([f?f.load('800 40px "Sofia Sans Extra Condensed"','India 79'):0,new Promise(r=>setTimeout(r,150))]).then(go,go)}
 
-// Landscape windows: one section per screen. Snapping is only switched on when every section really fits, so nothing can get stuck out of reach.
+// Landscape windows and upright phones: one section per screen. Snapping is only switched on when every section really fits, so nothing can get stuck out of reach.
 function screens(root){
  const mq=matchMedia('(min-width:901px) and (min-aspect-ratio:5/4) and (min-height:600px)'),S=[...root.querySelectorAll('.scr')],foot=root.querySelector('.foot');
  let box=root.parentElement;while(box&&box!==document.body&&box!==document.documentElement&&!/auto|scroll/.test(getComputedStyle(box).overflowY))box=box.parentElement;
  if(!box||box===document.body)box=document.documentElement;
- let on=false;const fit=()=>{root.style.setProperty('--foot',foot.offsetHeight+'px');
+ // upright: each section below is a stop and the browser's own touch scrolling does the rest (see phone.css)
+ const up=matchMedia('(max-width:900px) and (orientation:portrait) and (min-height:560px)'),html=document.documentElement,
+  P=[...root.querySelectorAll('.first,.year,.newsy,.now,.hero,.inside,main:not(.about)>.scr.end,.about h1,.about .txt>section:not(.big):not(#legal)')];
+ const set=(e,ok,a='start')=>{e.style.scrollSnapAlign=ok?a:'';e.style.scrollSnapStop=ok?'always':''};
+ let tall=false;
+ // a stop must not be further from the next one than the window is high
+ const upright=()=>{const y=e=>e.getBoundingClientRect().top+scrollY,head=y(P[0]);root.style.setProperty('--head',head+'px');const c=root.querySelector('#contact');c&&root.style.setProperty('--contact',c.offsetHeight+'px');
+  const ok=P.every((s,i)=>(i+1<P.length?y(P[i+1]):y(foot))-(i?y(s):0)<=innerHeight+2)&&foot.offsetHeight<=innerHeight;
+  box.style.scrollSnapType='';S.forEach(s=>set(s,false));P.forEach(s=>set(s,ok));set(foot,ok,'end');html.style.scrollSnapType=ok?'y mandatory':'';tall=true};
+ let on=false;const fit=()=>{if(up.matches){on=false;upright();return}
+  if(tall){tall=false;html.style.scrollSnapType='';[...P,foot].forEach(e=>set(e,false));root.style.removeProperty('--head')}
+root.style.setProperty('--foot',foot.offsetHeight+'px');
   const H=box===document.documentElement?innerHeight:box.clientHeight,ok=mq.matches&&Math.abs(root.getBoundingClientRect().width-innerWidth)<30&&S.every((s,i)=>s.offsetHeight+(i?0:60)+(i===S.length-1?foot.offsetHeight:0)<=H+2);
   on=ok;box.style.scrollSnapType=ok?'y mandatory':'';S.forEach(s=>{s.style.scrollSnapAlign=ok?'start':'';s.style.scrollSnapStop=ok?'always':''})};
- const ro=new ResizeObserver(fit);[foot,...S].forEach(e=>ro.observe(e));addEventListener('resize',fit);fit();
+ const ro=new ResizeObserver(fit);[foot,...S,...P,...root.querySelectorAll('.txt>section')].forEach(e=>ro.observe(e));addEventListener('resize',fit);fit();
  // one flick of the wheel or trackpad, or one key press, turns one page. The tail of the same flick is ignored.
  const top=s=>Math.abs(s.getBoundingClientRect().top-(s===S[0]?60:0)),at=()=>S.reduce((b,s,i)=>top(s)<top(S[b])?i:b,0);
  let t0=-1e9,seen=-1e9,was=0,goal=0;
