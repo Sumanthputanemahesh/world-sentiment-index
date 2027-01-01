@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Sentiment Index</title>
+<base href="https://sumanthputanemahesh.github.io/world-sentiment-index/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face {
+  font-family: 'Nanum Pen Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/nanum-pen-script.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sofia Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/sofia-sans.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url(fonts/sofia-sans-extra-condensed.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+*,*::before,*::after{box-sizing:border-box}body{margin:0}
+.root{--g:clamp(16px,2.4vw,56px);--big:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font:400 clamp(18px,1.08vw,27px)/1.5 'Sofia Sans',Arial,sans-serif;color:#0A0B0F;background:#fff;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--big);font-weight:800;line-height:.92;text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+h2{font-size:clamp(40px,4.4vw,92px)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0A0B0F;outline-offset:3px}
+.dark a:focus-visible,.dark button:focus-visible,.dark input:focus-visible,.foot a:focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.stale,.fail{padding:12px var(--g);font-weight:700}
+/* the header stays above the page: the huge scores have invisible boxes that would otherwise take its clicks */
+.head{position:relative;z-index:5;display:flex;align-items:stretch;padding-left:calc(var(--g) - 14px);font-size:19px}
+.head a{display:flex;align-items:center;min-height:60px;padding:0 14px;font-weight:600;text-decoration:none}
+.head>a{font:800 34px/1 var(--big);padding-right:22px}
+.head nav{display:flex;align-items:stretch;padding-left:8px;position:relative}
+.head nav::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;background:currentColor}
+.head a:hover,.head a[aria-current]{text-decoration:underline;text-decoration-thickness:4px}
+.head a:active{opacity:.6}
+
+.dark{background:#0A0B0F;color:#fff}
+.plot{position:relative;touch-action:pan-y;cursor:crosshair}
+.plot svg{display:block;width:100%;height:100%;overflow:hidden}
+.lab{position:absolute;font-size:14px;line-height:1;font-weight:600;color:#fff;pointer-events:none;text-shadow:0 0 3px #0A0B0F,0 0 3px #0A0B0F,0 0 3px #0A0B0F,0 0 2px #0A0B0F}
+.cur{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #0A0B0F;pointer-events:none;display:none}
+.mon{position:relative;height:28px}.mon i{position:absolute;top:8px;font:600 15px/1 'Sofia Sans',sans-serif;color:#C3C8D4;white-space:nowrap}
+.pickr{-webkit-appearance:none;appearance:none;display:block;width:100%;margin:0;height:44px;background:none;cursor:pointer}
+.pickr::-webkit-slider-runnable-track{height:4px;background:#4A5163}
+.pickr::-moz-range-track{height:4px;background:#4A5163}
+.pickr::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:30px;background:#fff;margin-top:-13px;border:0;border-radius:0}
+.pickr::-moz-range-thumb{width:22px;height:30px;border-radius:0;background:#fff;border:0}
+.pk{overflow-x:clip}
+.btn{min-height:46px;padding:0 20px;border:0;border-radius:0;background:#fff;color:#0A0B0F;font-weight:700;font-size:17px;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
+.btn:active,.range button:active{transform:translateY(1px)}.btn svg{width:12px;height:12px}.btn:hover{background:#C6FF3D}
+.sw{display:inline-block;width:18px;height:12px;background:var(--c);flex:none;margin-right:8px}.sw.ln{height:3px;background:#fff;vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:4px 32px;color:#C3C8D4;font-size:16px}
+.ev{list-style:none;display:grid;gap:clamp(14px,1.3vw,28px)}
+.ev li{display:grid;grid-template-columns:clamp(110px,11vw,230px) minmax(0,1.5fr) minmax(0,1fr);gap:0 clamp(20px,2.6vw,60px);align-items:baseline}
+.ev h3{font-size:clamp(36px,2.5vw,58px)}
+.ev button{background:none;border:0;padding:6px 0;min-height:44px;color:inherit;font:inherit;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em;text-align:left}
+.ev button:hover{color:#C6FF3D}
+.ev p{font-size:clamp(19px,1.5vw,36px);line-height:1.3;max-width:52ch}.ev .by{font-size:1em;line-height:1.5;color:#C3C8D4}.ev .by a{display:inline-block;padding:9px 0;color:#fff}
+.foot{background:#2F5BFF;color:#fff;padding:clamp(28px,2.6vw,52px) var(--g) 24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 clamp(28px,5vw,120px)}
+.foot .me{font:700 clamp(26px,2vw,44px)/1.08 var(--big);max-width:22em}
+.foot .do{display:flex;flex-wrap:wrap;gap:4px 32px;margin:10px 0 0;font-size:19px;font-weight:600;grid-column:1}.foot .do a{padding:8px 0}
+.foot small{grid-column:2;grid-row:1/3;font-size:15px;line-height:1.5;max-width:65ch}.foot small:only-child{grid-column:1/-1;grid-row:1}
+/* loading screen: the last rule clears it even if the script never runs */
+.load{position:fixed;inset:0;height:100vh;z-index:90;display:flex;animation:clear .01s 5s forwards;pointer-events:none}
+.load>i{flex:var(--w) 0 0;background:var(--c)}
+.load b{position:absolute;top:calc(min(100vh,900px)*var(--y));left:calc(var(--v)*1%);transform:translateX(-100%);font:800 clamp(34px,5.4vw,104px)/1 var(--big);white-space:nowrap;color:#0A0B0F}
+.load b.lo{transform:none;padding-left:8px}.load b.w{color:#fff}
+.load.out>i{transform:translateY(-101%);transition:transform .34s cubic-bezier(.6,0,.2,1);transition-delay:calc(var(--i)*38ms)}
+.load.out b{opacity:0;transition:opacity .08s}
+.load.gone{display:none}
+@keyframes clear{to{visibility:hidden}}
+.hold{visibility:hidden}
+.foot small:only-child{margin:0}
+@media(max-width:760px){.root{font-size:17px}.head{display:block;padding:0;font-size:17px}.head>a{font-size:30px;min-height:54px;padding:0 var(--g)}.head nav{padding:0 calc(var(--g) - 9px);padding-bottom:6px}.head nav::before{left:var(--g);right:var(--g);top:0;bottom:auto;width:auto;height:3px}.head nav a{min-height:50px;padding:0 9px}.ev{gap:16px}.ev li{display:block}.ev p{margin-top:2px}.ev .by{line-height:1.3}.foot{display:block}.foot small{display:block;margin-top:20px}}
+@media(max-width:350px){.head nav a{padding:0 7px}.head nav{padding:0 9px}.root .bands div{font-size:12px;letter-spacing:-.04em}.root .note{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.load{display:none}}
+@media print{.load{display:none}}
+
+/* landscape screens: every section fills the window, and scrolling moves one section at a time (see screens() in motion.js) */
+@media(min-width:901px) and (min-aspect-ratio:5/4) and (min-height:600px){.scr{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.scr.one{min-height:calc(100vh - 60px);min-height:calc(100svh - 60px);scroll-margin-top:60px}
+.scr.end{min-height:calc(100vh - var(--foot,0px));min-height:calc(100svh - var(--foot,0px))}
+.scr h2{font-size:clamp(34px,min(4.4vw,7vh),92px)}
+.foot{padding-top:clamp(16px,2.4vh,40px);padding-bottom:clamp(12px,1.8vh,28px)}.foot .me{font-size:clamp(23px,min(2vw,3vh),44px)}.foot .do{margin-top:2px;font-size:clamp(17px,1vw,25px)}.foot small{font-size:clamp(14px,.8vw,20px);line-height:1.4}
+.lab{font-size:clamp(14px,.8vw,21px)}.mon i,.legend{font-size:clamp(15px,.85vw,22px)}.btn,.range button{font-size:clamp(17px,.9vw,23px)}.head{font-size:clamp(19px,1vw,25px)}
+.ev li{grid-template-columns:clamp(84px,9vw,220px) minmax(0,1.15fr) minmax(0,1.25fr);gap:0 clamp(16px,2vw,52px)}.ev .by{font-size:clamp(15px,min(1.15vw,2.1vh),27px);line-height:1.3}.ev{gap:0}.ev p{font-size:clamp(17px,min(1.5vw,2.5vh),34px);max-width:64ch}.ev h3{font-size:clamp(26px,min(2.5vw,4.2vh),56px)}.ev .by a{padding:3px 0}.ev button{padding:2px 0}}
+
+/* on wide windows the "not updated" note sits in the header row, so it never pushes the page down */
+@media(min-width:901px){.root{position:relative}.stale{position:absolute;top:0;right:0;z-index:6;padding:0 var(--g);line-height:60px;background:none}}
+main{padding:40px var(--g) 90px}h1{font-weight:900;font-size:clamp(50px,6.5vw,168px);margin-bottom:20px}
+</style>
+</head>
+<body><div class="root"><header class="head top"><a aria-label="Sentiment Index, home page" href="./">Sentiment Index</a><nav aria-label="Main"><a href="india.html">India</a><a href="us.html">US</a><a href="uk.html">UK</a><a href="germany.html">Germany</a><a href="about.html">About</a></nav></header>
+<main><h1>This page does not exist</h1><p>Go to the <a href="./">latest scores</a>, or pick a country above.</p></main></div></body>
+</html>

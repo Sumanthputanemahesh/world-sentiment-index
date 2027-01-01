@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the index and contact | Sentiment Index</title>
+<meta name="description" content="What the score means, what it cannot tell you, and how to reach Sumanth Putane Mahesh.">
+<link rel="canonical" href="https://sumanthputanemahesh.github.io/world-sentiment-index/about.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About the index and contact | Sentiment Index">
+<meta property="og:description" content="What the score means, what it cannot tell you, and how to reach Sumanth Putane Mahesh.">
+<meta property="og:url" content="https://sumanthputanemahesh.github.io/world-sentiment-index/about.html">
+<meta property="og:image" content="https://sumanthputanemahesh.github.io/world-sentiment-index/share-about.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: 'Sofia Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/sofia-sans.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url(fonts/sofia-sans-extra-condensed.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+*,*::before,*::after{box-sizing:border-box}body{margin:0}
+.root{--g:clamp(16px,2.4vw,56px);--big:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font:400 clamp(18px,1.08vw,27px)/1.5 'Sofia Sans',Arial,sans-serif;color:#0A0B0F;background:#fff;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--big);font-weight:800;line-height:.92;text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+h2{font-size:clamp(40px,4.4vw,92px)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0A0B0F;outline-offset:3px}
+.dark a:focus-visible,.dark button:focus-visible,.dark input:focus-visible,.foot a:focus-visible{outline-color:#fff}
+[hidden]{display:none!important}
+.stale,.fail{padding:12px var(--g);font-weight:700}
+/* the header stays above the page: the huge scores have invisible boxes that would otherwise take its clicks */
+.head{position:relative;z-index:5;display:flex;align-items:stretch;padding-left:calc(var(--g) - 14px);font-size:19px}
+.head a{display:flex;align-items:center;min-height:60px;padding:0 14px;font-weight:600;text-decoration:none}
+.head>a{font:800 34px/1 var(--big);padding-right:22px}
+.head nav{display:flex;align-items:stretch;padding-left:8px;position:relative}
+.head nav::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;background:currentColor}
+.head a:hover,.head a[aria-current]{text-decoration:underline;text-decoration-thickness:4px}
+.head a:active{opacity:.6}
+
+.dark{background:#0A0B0F;color:#fff}
+.plot{position:relative;touch-action:pan-y;cursor:crosshair}
+.plot svg{display:block;width:100%;height:100%;overflow:hidden}
+.lab{position:absolute;font-size:14px;line-height:1;font-weight:600;color:#fff;pointer-events:none;text-shadow:0 0 3px #0A0B0F,0 0 3px #0A0B0F,0 0 3px #0A0B0F,0 0 2px #0A0B0F}
+.cur{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #0A0B0F;pointer-events:none;display:none}
+.mon{position:relative;height:28px}.mon i{position:absolute;top:8px;font:600 15px/1 'Sofia Sans',sans-serif;color:#C3C8D4;white-space:nowrap}
+.pickr{-webkit-appearance:none;appearance:none;display:block;width:100%;margin:0;height:44px;background:none;cursor:pointer}
+.pickr::-webkit-slider-runnable-track{height:4px;background:#4A5163}
+.pickr::-moz-range-track{height:4px;background:#4A5163}
+.pickr::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:30px;background:#fff;margin-top:-13px;border:0;border-radius:0}
+.pickr::-moz-range-thumb{width:22px;height:30px;border-radius:0;background:#fff;border:0}
+.pk{overflow-x:clip}
+.btn{min-height:46px;padding:0 20px;border:0;border-radius:0;background:#fff;color:#0A0B0F;font-weight:700;font-size:17px;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
+.btn:active,.range button:active{transform:translateY(1px)}.btn svg{width:12px;height:12px}.btn:hover{background:#C6FF3D}
+.sw{display:inline-block;width:18px;height:12px;background:var(--c);flex:none;margin-right:8px}.sw.ln{height:3px;background:#fff;vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:4px 32px;color:#C3C8D4;font-size:16px}
+.ev{list-style:none;display:grid;gap:clamp(14px,1.3vw,28px)}
+.ev li{display:grid;grid-template-columns:clamp(110px,11vw,230px) minmax(0,1.5fr) minmax(0,1fr);gap:0 clamp(20px,2.6vw,60px);align-items:baseline}
+.ev h3{font-size:clamp(36px,2.5vw,58px)}
+.ev button{background:none;border:0;padding:6px 0;min-height:44px;color:inherit;font:inherit;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em;text-align:left}
+.ev button:hover{color:#C6FF3D}
+.ev p{font-size:clamp(19px,1.5vw,36px);line-height:1.3;max-width:52ch}.ev .by{font-size:1em;line-height:1.5;color:#C3C8D4}.ev .by a{display:inline-block;padding:9px 0;color:#fff}
+.foot{background:#2F5BFF;color:#fff;padding:clamp(28px,2.6vw,52px) var(--g) 24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 clamp(28px,5vw,120px)}
+.foot .me{font:700 clamp(26px,2vw,44px)/1.08 var(--big);max-width:22em}
+.foot .do{display:flex;flex-wrap:wrap;gap:4px 32px;margin:10px 0 0;font-size:19px;font-weight:600;grid-column:1}.foot .do a{padding:8px 0}
+.foot small{grid-column:2;grid-row:1/3;font-size:15px;line-height:1.5;max-width:65ch}.foot small:only-child{grid-column:1/-1;grid-row:1}
+/* loading screen: the last rule clears it even if the script never runs */
+.load{position:fixed;inset:0;height:100vh;z-index:90;display:flex;animation:clear .01s 5s forwards;pointer-events:none}
+.load>i{flex:var(--w) 0 0;background:var(--c)}
+.load b{position:absolute;top:calc(min(100vh,900px)*var(--y));left:calc(var(--v)*1%);transform:translateX(-100%);font:800 clamp(34px,5.4vw,104px)/1 var(--big);white-space:nowrap;color:#0A0B0F}
+.load b.lo{transform:none;padding-left:8px}.load b.w{color:#fff}
+.load.out>i{transform:translateY(-101%);transition:transform .34s cubic-bezier(.6,0,.2,1);transition-delay:calc(var(--i)*38ms)}
+.load.out b{opacity:0;transition:opacity .08s}
+.load.gone{display:none}
+@keyframes clear{to{visibility:hidden}}
+.hold{visibility:hidden}
+.foot small:only-child{margin:0}
+@media(max-width:760px){.root{font-size:17px}.head{display:block;padding:0;font-size:17px}.head>a{font-size:30px;min-height:54px;padding:0 var(--g)}.head nav{padding:0 calc(var(--g) - 9px);padding-bottom:6px}.head nav::before{left:var(--g);right:var(--g);top:0;bottom:auto;width:auto;height:3px}.head nav a{min-height:50px;padding:0 9px}.ev{gap:16px}.ev li{display:block}.ev p{margin-top:2px}.ev .by{line-height:1.3}.foot{display:block}.foot small{display:block;margin-top:20px}}
+@media(max-width:350px){.head nav a{padding:0 7px}.head nav{padding:0 9px}.root .bands div{font-size:12px;letter-spacing:-.04em}.root .note{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.load{display:none}}
+@media print{.load{display:none}}
+
+/* landscape screens: every section fills the window, and scrolling moves one section at a time (see screens() in motion.js) */
+@media(min-width:901px) and (min-aspect-ratio:5/4) and (min-height:600px){.scr{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.scr.one{min-height:calc(100vh - 60px);min-height:calc(100svh - 60px);scroll-margin-top:60px}
+.scr.end{min-height:calc(100vh - var(--foot,0px));min-height:calc(100svh - var(--foot,0px))}
+.scr h2{font-size:clamp(34px,min(4.4vw,7vh),92px)}
+.foot{padding-top:clamp(16px,2.4vh,40px);padding-bottom:clamp(12px,1.8vh,28px)}.foot .me{font-size:clamp(23px,min(2vw,3vh),44px)}.foot .do{margin-top:2px;font-size:clamp(17px,1vw,25px)}.foot small{font-size:clamp(14px,.8vw,20px);line-height:1.4}
+.lab{font-size:clamp(14px,.8vw,21px)}.mon i,.legend{font-size:clamp(15px,.85vw,22px)}.btn,.range button{font-size:clamp(17px,.9vw,23px)}.head{font-size:clamp(19px,1vw,25px)}
+.ev li{grid-template-columns:clamp(84px,9vw,220px) minmax(0,1.15fr) minmax(0,1.25fr);gap:0 clamp(16px,2vw,52px)}.ev .by{font-size:clamp(15px,min(1.15vw,2.1vh),27px);line-height:1.3}.ev{gap:0}.ev p{font-size:clamp(17px,min(1.5vw,2.5vh),34px);max-width:64ch}.ev h3{font-size:clamp(26px,min(2.5vw,4.2vh),56px)}.ev .by a{padding:3px 0}.ev button{padding:2px 0}}
+
+/* on wide windows the "not updated" note sits in the header row, so it never pushes the page down */
+@media(min-width:901px){.root{position:relative}.stale{position:absolute;top:0;right:0;z-index:6;padding:0 var(--g);line-height:60px;background:none}}
+.about{padding:clamp(14px,1.6vw,36px) var(--g) clamp(48px,6vw,120px)}
+.about h1{font-weight:900;font-size:clamp(56px,7vw,180px);line-height:.88;margin-bottom:clamp(26px,3vw,64px)}
+.txt section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 clamp(28px,5vw,120px);margin-top:clamp(36px,3.6vw,80px)}.txt section>*{grid-column:2}.txt h2{grid-column:1;grid-row:1/4}
+.txt .big{display:block;margin:0;font:700 clamp(28px,2.7vw,62px)/1.1 var(--big)}
+.txt h2{font-size:clamp(32px,2.9vw,64px);margin-bottom:12px}.txt section>p+p{margin-top:12px}.txt section>p{max-width:62ch}.txt .big p{max-width:58ch}
+.txt a{font-weight:700;overflow-wrap:anywhere;display:inline-block;padding:9px 0}
+@media(max-width:900px){.txt section{display:block}}
+@media(min-width:901px) and (min-aspect-ratio:5/4) and (min-height:600px){.about{padding:0}.about .scr{padding:clamp(14px,3vh,44px) var(--g)}.about h1{font-size:clamp(56px,min(7vw,13vh),180px);margin-bottom:clamp(14px,3vh,56px)}
+.about .txt{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.txt section{margin-top:0}.about .txt h2{font-size:clamp(30px,min(2.9vw,5vh),64px)}.txt .big{font-size:clamp(26px,min(2.9vw,5vh),62px)}
+.txt section:not(.big)>p{font-size:clamp(17px,min(1.1vw,2.1vh),27px);line-height:1.42;max-width:72ch}.txt section>p+p{margin-top:8px}.txt a{padding:4px 0}}
+
+</style>
+</head>
+<body>
+<div class="root" style="--foot: 67px;"><div class="load" aria-hidden="true"><i style="--w:25;--c:#2F5BFF;--i:0"></i><i style="--w:20;--c:#7C97FF;--i:1"></i><i style="--w:11;--c:#A9B0C0;--i:2"></i><i style="--w:20;--c:#9FD12E;--i:3"></i><i style="--w:24;--c:#C6FF3D;--i:4"></i><b class="" style="--v:55;--y:0.16">India 55</b><b class="lo" style="--v:26;--y:0.34">US 26</b><b class="lo" style="--v:39;--y:0.52">UK 39</b><b class="" style="--v:64;--y:0.70">Germany 64</b></div>
+<header class="head top"><a aria-label="Sentiment Index, home page" href="./">Sentiment Index</a><nav aria-label="Main"><a href="india.html">India</a><a href="us.html">US</a><a href="uk.html">UK</a><a href="germany.html">Germany</a><a href="about.html" aria-current="page">About</a></nav></header>
+<main class="about">
+<div class="scr one" style="scroll-snap-align: start; scroll-snap-stop: always;"><h1>About this index</h1>
+<div class="txt">
+<section class="big"><p>I’m Sumanth Putane Mahesh. I started this index as my MSc Finance research at Cranfield University, comparing fear and greed in India, the United States, the United Kingdom and Germany. The research won Best Presentation at the Cranfield NextGen Business Conference in 2026.</p></section>
+<section><h2>What the score means</h2><p>Each market gets one score a day, from 0 for extreme fear to 100 for extreme greed. It is built from several market signals, which are named on each country page. 50 is the middle.</p><p>The charts show the past year. The white line is that country’s stock index, set to 100 at the start so the two are easy to compare.</p></section>
+</div>
+</div>
+<div class="scr end" style="scroll-snap-align: start; scroll-snap-stop: always;"><div class="txt">
+<section><h2>What it can’t tell you</h2><p>The score describes the mood on a day. It does not forecast. Some of its signals come from share prices, so it will often move with the stock index, and one year is too short to prove a pattern.</p><p>The news beside the charts is what was reported that day. It is not proof of why the score moved.</p></section>
+<section id="contact"><h2>Contact</h2><p>For questions, or if you want the full version, write to me at <a href="mailto:sumanthmahesh13@gmail.com">sumanthmahesh13@gmail.com</a>.</p></section>
+<section id="legal"><h2>Disclaimer and privacy</h2><p>This site is for information and education only. Nothing on it is investment advice, research, or a recommendation to buy, sell or hold any security. I am not registered with SEBI, the FCA, the SEC or BaFin as an adviser. Past readings do not predict future returns. Readings may be revised, delayed or contain errors.</p><p>This site has no forms and sets no tracking cookies. It is hosted on GitHub Pages, which logs visitors’ IP addresses for security.</p></section>
+</div></div></main><footer class="foot"><small>For information and education only. Not investment advice. NIFTY, S&amp;P 500, FTSE and DAX are trade marks of their owners, named only to describe the markets measured.</small></footer></div>
+<script>// name, colour of the mood as text on black, solid colour, text colour on the solid colour
+const BANDS=[['Extreme fear','','#8FA6FF','#2F5BFF','#fff'],['Fear','','#8FA6FF','#7C97FF','#0A0B0F'],['Neutral','','#C3C8D4','#A9B0C0','#0A0B0F'],['Greed','','#9FD12E','#9FD12E','#0A0B0F'],['Extreme greed','','#C6FF3D','#C6FF3D','#0A0B0F']];
+const band=v=>v<25?0:v<45?1:v<=55?2:v<=75?3:4,WIDE=[25,20,11,20,24];
+const STILL=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=p=>p<.5?2*p*p:1-(2-2*p)**2/2;
+// runs step(0..1) over ms, then done(). The timer finishes the job if the tab is hidden and frames stop.
+function run(ms,step,done,curve=p=>p){let id=0,over=false,t0=null;const end=()=>{if(over)return;over=true;cancelAnimationFrame(id);clearTimeout(tm);step(1);done&&done()},
+ tick=t=>{if(over)return;if(t0===null)t0=t;const p=(t-t0)/ms;if(p>=1)return end();step(curve(p));id=requestAnimationFrame(tick)},tm=setTimeout(end,ms+2500);id=requestAnimationFrame(tick);
+ return {end,stop(){over=true;cancelAnimationFrame(id);clearTimeout(tm)}}}
+// Loading screen: the five mood colours, with each market standing at its latest score. It lifts once per visit
+// from fear to greed; later pages open straight away.
+function opening(root,start=()=>{}){
+ const L=root.querySelector('.load');let seen=false;
+ if(typeof DCLogic==='undefined')try{seen=!!sessionStorage.getItem('seen');sessionStorage.setItem('seen','1')}catch(e){}
+ if(STILL||seen){L.classList.add('gone');start();return}
+ const go=()=>setTimeout(()=>{L.classList.add('out');start();setTimeout(()=>L.classList.add('gone'),520)},260);
+ const f=document.fonts;Promise.race([f?f.load('800 40px "Sofia Sans Extra Condensed"','India 79'):0,new Promise(r=>setTimeout(r,150))]).then(go,go)}
+
+// Landscape windows: one section per screen. Snapping is only switched on when every section really fits, so nothing can get stuck out of reach.
+function screens(root){
+ const mq=matchMedia('(min-width:901px) and (min-aspect-ratio:5/4) and (min-height:600px)'),S=[...root.querySelectorAll('.scr')],foot=root.querySelector('.foot');
+ let box=root.parentElement;while(box&&box!==document.body&&box!==document.documentElement&&!/auto|scroll/.test(getComputedStyle(box).overflowY))box=box.parentElement;
+ if(!box||box===document.body)box=document.documentElement;
+ let on=false;const fit=()=>{root.style.setProperty('--foot',foot.offsetHeight+'px');
+  const H=box===document.documentElement?innerHeight:box.clientHeight,ok=mq.matches&&Math.abs(root.getBoundingClientRect().width-innerWidth)<30&&S.every((s,i)=>s.offsetHeight+(i?0:60)+(i===S.length-1?foot.offsetHeight:0)<=H+2);
+  on=ok;box.style.scrollSnapType=ok?'y mandatory':'';S.forEach(s=>{s.style.scrollSnapAlign=ok?'start':'';s.style.scrollSnapStop=ok?'always':''})};
+ const ro=new ResizeObserver(fit);[foot,...S].forEach(e=>ro.observe(e));addEventListener('resize',fit);fit();
+ // one flick of the wheel or trackpad, or one key press, turns one page. The tail of the same flick is ignored.
+ const top=s=>Math.abs(s.getBoundingClientRect().top-(s===S[0]?60:0)),at=()=>S.reduce((b,s,i)=>top(s)<top(S[b])?i:b,0);
+ let t0=-1e9,seen=-1e9,was=0,goal=0;
+ const turn=d=>{const now=performance.now(),i=(now-t0<700?goal:at())+d;if(i<0||i>=S.length)return;t0=now;goal=i;S[i].scrollIntoView({behavior:STILL?'auto':'smooth',block:'start'})};
+ root.addEventListener('wheel',e=>{if(!on||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;e.preventDefault();
+  const now=performance.now(),d=Math.abs(e.deltaY),fresh=now-seen>140||d>was*1.6+4;seen=now;was=d;if(now-t0>650&&fresh)turn(Math.sign(e.deltaY))},{passive:false});
+ document.addEventListener('keydown',e=>{if(!on||!root.isConnected||e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const space=e.key===' '&&!/BUTTON|A/.test(e.target.tagName),d=e.key==='ArrowDown'||e.key==='PageDown'||(space&&!e.shiftKey)?1:e.key==='ArrowUp'||e.key==='PageUp'||(space&&e.shiftKey)?-1:0;if(d){e.preventDefault();turn(d)}})}
+function init(root){screens(root);opening(root)}
+init(document.querySelector('.root'))</script>
+</body>
+</html>
